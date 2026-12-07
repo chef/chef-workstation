@@ -1,15 +1,16 @@
 <!-- usage documentation: https://expeditor.chef.io/docs/reference/changelog/ -->
-<!-- latest_release 25.14.3 -->
-## [25.14.3](https://github.com/chef/chef-workstation/tree/25.14.3) (2026-08-25)
+<!-- latest_release 25.14.4 -->
+## [25.14.4](https://github.com/chef/chef-workstation/tree/25.14.4) (2026-12-07)
 
 #### Merged Pull Requests
-- Update omnibus for Progress signing key changes [#3627](https://github.com/chef/chef-workstation/pull/3627) ([muthuja](https://github.com/muthuja))
+- chore: update omnibus submodule to latest main [#3630](https://github.com/chef/chef-workstation/pull/3630) ([nikhil2611](https://github.com/nikhil2611))
 <!-- latest_release -->
 
 <!-- release_rollup since=25.14.2 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- chore: update omnibus submodule to latest main [#3630](https://github.com/chef/chef-workstation/pull/3630) ([nikhil2611](https://github.com/nikhil2611)) <!-- 25.14.4 -->
 - Update omnibus for Progress signing key changes [#3627](https://github.com/chef/chef-workstation/pull/3627) ([muthuja](https://github.com/muthuja)) <!-- 25.14.3 -->
 <!-- release_rollup -->
 
