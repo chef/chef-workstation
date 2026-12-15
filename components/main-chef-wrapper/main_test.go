@@ -32,7 +32,7 @@ func NewRootCmd(in string) *cobra.Command {
 		Short: "chef",
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, args []string) (error) {
-			fmt.Fprintf(cmd.OutOrStdout(), in)
+			fmt.Fprint(cmd.OutOrStdout(), in)
 			return nil
 		},
 	}

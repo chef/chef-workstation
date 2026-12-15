@@ -67,7 +67,7 @@ func createRubyEnvUnix() {
 	installationPath := path.Join(home, ".chef/ruby-env.json")
 	result, err := exists(installationPath)
 	if err != nil {
-		log.Fatalf(err.Error())
+		log.Fatalf("%s", err)
 	}
 	if result != true {
 		if createEnvJsonUnix(InstallerDir, installationPath) {
@@ -88,7 +88,7 @@ func createRubyEnvWindows() {
 	installationPath := path.Join(home, `.chef\ruby-env.json`)
 	result, err := exists(installationPath)
 	if err != nil {
-		log.Fatalf(err.Error())
+		log.Fatalf("%s", err)
 	}
 	if platform_lib.OmnibusInstall() {
 		if result != true {
