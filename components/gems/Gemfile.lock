@@ -985,7 +985,7 @@ GEM
     net-ftp (0.3.9)
       net-protocol
       time
-    net-imap (0.5.14)
+    net-imap (0.5.15)
       date
       net-protocol
     net-ping (2.0.8)
