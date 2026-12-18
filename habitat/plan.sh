@@ -9,7 +9,7 @@ ruby_pkg="core/ruby31"
 pkg_build_deps=(
   core/make
   core/gcc
-  core/go27
+  core/go27/1.27.5
   core/gcc-libs
   core/pkg-config
   # We make this a build dependency since we are going to import
