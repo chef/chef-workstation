@@ -40,12 +40,6 @@ Chef Workstation installs everything you need to get started using Chef products
 
 We use Omnibus to describe our packaging. Please review [chef-workstation/omnibus/README.MD](https://github.com/chef/chef-workstation/tree/main/omnibus) for further details.
 
-For Habitat builds, select the channel containing the pinned Go package:
-
-```shell
-hab pkg build --refresh-channel stable-20261214 .
-```
-
 ## Copyright and License
 
 Code released under the [Apache license](LICENSE). Images and any trademarked content are Copyright 2018 by [Chef Software, Inc.](https://www.chef.io).
