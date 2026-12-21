@@ -1,4 +1,4 @@
 [submodule "omnibus"]
 	path = omnibus
 	url = https://github.com/chef/chef-workstation-omnibus-config.git
-	branch = nikhil/test-upgrade-go-1.27.5
+	branch = main
