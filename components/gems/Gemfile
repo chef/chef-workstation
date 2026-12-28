@@ -47,6 +47,15 @@ group(:omnibus_package, :development, :test) do
   # that runs `gem which chef-powershell`). Pin to the exact version Ruby 3.1 ships with
   # to prevent a second version from being installed alongside the default gem.
   gem "stringio", "= 3.0.1.2"
+
+  # CVE-2026-41316 (CVSS 8.1): ERB @_init deserialization guard bypass via def_method/def_module/def_class.
+  # Versions <= 6.0.3 are affected. Fixed in 4.0.3.1, 4.0.4.1, 6.0.1.1, and 6.0.4.
+  # erb 6.x requires Ruby >= 3.2, so stay on the 4.0.x line.
+  gem "erb", "~> 4.0.4", ">= 4.0.4.1"
+
+  # CVE-2026-27820 (CVSS 9.8): buffer overflow in Zlib::GzipReader / zstream_buffer_ungets.
+  # Versions <= 3.0.0, 3.1.0-3.1.1, and 3.2.0-3.2.1 are affected. Fixed in 3.2.3.
+  gem "zlib", ">= 3.2.3"
 end
 
 group(:dep_selector) do

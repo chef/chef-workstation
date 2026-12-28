@@ -53,13 +53,27 @@ Dir[bundler_gems_path].each do |gempath|
   end
 end
 
-# Handle default gem conflicts with bundled gems
-# CVE-2025-24294: resolv 0.2.1 has a security vulnerability
+# Handle default gem conflicts with bundled gems.
+# Ruby 3.1.7 ships these as default gems. Remove their default gemspecs so only the newer
+# versions remain installed (avoids vulnerable versions and ambiguous multi-version specs).
+# default gem => { default: default version to remove, install: version to install }
+# When :install is omitted, the version resolved in Gemfile.lock is used.
 default_gem_list = {
-  resolv: "0.2.1",
+  resolv: { default: "0.2.1", install: "0.2.3" }, # CVE-2025-24294
+  uri: { default: "0.12.4" },
+  erb: { default: "2.2.3" },   # CVE-2026-41316
+  zlib: { default: "2.1.1" },  # CVE-2026-27820
+  cgi: { default: "0.3.7" },   # newer cgi is pulled in by erb
 }
 
-default_gem_list.each do |gem_name, version|
+lockfile_path = File.expand_path("Gemfile.lock", __dir__)
+lockfile = File.read(lockfile_path)
+
+default_gem_list.each do |gem_name, versions|
+  version = versions[:default]
+  install_version = versions[:install] || lockfile[/^    #{gem_name} \(([^)]+)\)$/, 1]
+  raise "#{gem_name} not found in #{lockfile_path}" unless install_version
+
   puts "Checking #{gem_name} gem installation..."
   gem_info = `gem info #{gem_name}`
 
@@ -93,8 +107,8 @@ default_gem_list.each do |gem_name, version|
     end
 
     # Install the newer version to the embedded gem path
-    puts "Installing #{gem_name} gem to #{gem_home}..."
-    system("gem install #{gem_name} -v 0.2.3 --install-dir #{gem_home} --no-document") || raise("gem install #{gem_name} failed")
+    puts "Installing #{gem_name} (#{install_version}) gem to #{gem_home}..."
+    system("gem install #{gem_name} -v #{install_version} --install-dir #{gem_home} --no-document") || raise("gem install #{gem_name} failed")
     puts "#{gem_name} gem installed successfully"
   else
     puts "#{gem_name} (#{version}) not found as default gem, skipping"
