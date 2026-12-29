@@ -1,15 +1,16 @@
 <!-- usage documentation: https://expeditor.chef.io/docs/reference/changelog/ -->
-<!-- latest_release 25.14.6 -->
-## [25.14.6](https://github.com/chef/chef-workstation/tree/25.14.6) (2026-12-29)
+<!-- latest_release 25.14.7 -->
+## [25.14.7](https://github.com/chef/chef-workstation/tree/25.14.7) (2026-12-29)
 
 #### Merged Pull Requests
-- Security fix for main-chef-wrapper Go dependencies [#3638](https://github.com/chef/chef-workstation/pull/3638) ([nikhil2611](https://github.com/nikhil2611))
+- CHEF-47058: Security fix for Ruby 3.1.7 default gems (erb, zlib, uri, cgi) [#3637](https://github.com/chef/chef-workstation/pull/3637) ([nikhil2611](https://github.com/nikhil2611))
 <!-- latest_release -->
 
 <!-- release_rollup since=25.14.2 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- CHEF-47058: Security fix for Ruby 3.1.7 default gems (erb, zlib, uri, cgi) [#3637](https://github.com/chef/chef-workstation/pull/3637) ([nikhil2611](https://github.com/nikhil2611)) <!-- 25.14.7 -->
 - Security fix for main-chef-wrapper Go dependencies [#3638](https://github.com/chef/chef-workstation/pull/3638) ([nikhil2611](https://github.com/nikhil2611)) <!-- 25.14.6 -->
 - Update omnibus submodule to latest main (6788f26) [#3636](https://github.com/chef/chef-workstation/pull/3636) ([nikhil2611](https://github.com/nikhil2611)) <!-- 25.14.5 -->
 - chore: update omnibus submodule to latest main [#3630](https://github.com/chef/chef-workstation/pull/3630) ([nikhil2611](https://github.com/nikhil2611)) <!-- 25.14.4 -->
